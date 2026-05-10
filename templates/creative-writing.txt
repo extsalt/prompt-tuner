@@ -1,0 +1,13 @@
+Create a {{genre}} story with the following details:
+
+Title: {{title}}
+Main Character: {{character}}
+Setting: {{setting}}
+Conflict: {{conflict}}
+Theme: {{theme}}
+Word Count Target: {{word_count}}
+
+Writing Style: {{style}}
+Tone: {{tone}}
+
+Please write an engaging story incorporating all these elements.

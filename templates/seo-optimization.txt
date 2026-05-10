@@ -1,0 +1,17 @@
+Create SEO-optimized content based on the following details:
+
+Topic: {{topic}}
+Target Keywords: {{keywords}}
+Content Type: {{content_type}}
+Target Audience: {{audience}}
+
+Requirements:
+- Optimize for {{search_engine}} search engines
+- Include {{keyword_density}}% keyword density
+- Write in {{tone}} tone
+- Target word count: {{word_count}} words
+
+Original Content:
+{{original_content}}
+
+Please provide optimized content with improved SEO metrics.
