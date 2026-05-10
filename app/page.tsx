@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Copy, Download, RefreshCw } from 'lucide-react';
+import { Copy } from 'lucide-react';
 
 interface Template {
   name: string;
@@ -98,20 +98,6 @@ export default function Home() {
     } catch (error) {
       console.error('Failed to copy:', error);
     }
-  };
-
-  // Download as text file
-  const handleDownload = () => {
-    const element = document.createElement('a');
-    element.setAttribute(
-      'href',
-      'data:text/plain;charset=utf-8,' + encodeURIComponent(generatedPrompt)
-    );
-    element.setAttribute('download', `${selectedTemplate}-prompt.txt`);
-    element.style.display = 'none';
-    document.body.appendChild(element);
-    element.click();
-    document.body.removeChild(element);
   };
 
   return (
@@ -211,27 +197,14 @@ export default function Home() {
                   {generatedPrompt}
                 </div>
 
-                {/* Action Buttons */}
-                <div className="mt-4 flex gap-3">
+                {/* Copy Button */}
+                <div className="mt-4">
                   <button
                     onClick={handleCopy}
-                    className="flex items-center gap-2 flex-1 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors"
+                    className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors"
                   >
-                    <Copy size={18} />
+                    <Copy size={20} />
                     {copied ? 'Copied!' : 'Copy'}
-                  </button>
-                  <button
-                    onClick={handleDownload}
-                    className="flex items-center gap-2 flex-1 bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-lg transition-colors"
-                  >
-                    <Download size={18} />
-                    Download
-                  </button>
-                  <button
-                    onClick={() => setGeneratedPrompt('')}
-                    className="flex items-center gap-2 px-4 bg-slate-500 hover:bg-slate-600 text-white font-semibold py-2 rounded-lg transition-colors"
-                  >
-                    <RefreshCw size={18} />
                   </button>
                 </div>
               </div>

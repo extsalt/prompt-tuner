@@ -7,7 +7,7 @@ A modern single-page application built with Next.js that allows you to manage pr
 - **Template Management**: Store unlimited prompt templates as plain text files
 - **Token Replacement**: Use `{{TOKEN}}` syntax to define customizable placeholders
 - **User-Friendly Interface**: Intuitive UI for selecting templates and filling in values
-- **Copy & Download**: Easily copy generated prompts or download them as text files
+- **Copy to Clipboard**: Easily copy generated prompts with a single click
 - **Vercel Ready**: Optimized for deployment on Vercel for quick access
 
 ## 🚀 Quick Start
