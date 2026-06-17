@@ -13,6 +13,14 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Validate templateName to prevent directory traversal
+    if (!/^[a-zA-Z0-9_-]+$/.test(templateName)) {
+      return NextResponse.json(
+        { error: 'Invalid template name' },
+        { status: 400 }
+      );
+    }
+
     const templatePath = path.join(
       process.cwd(),
       'templates',
@@ -21,10 +29,10 @@ export async function POST(request: NextRequest) {
 
     let content = await fs.readFile(templatePath, 'utf-8');
 
-    // Replace all tokens in the template
+    // Replace all tokens in the template literally
     Object.entries(tokens).forEach(([key, value]) => {
       const placeholder = `{{${key}}}`;
-      content = content.replace(new RegExp(placeholder, 'g'), String(value));
+      content = content.replaceAll(placeholder, () => String(value));
     });
 
     return NextResponse.json({ 

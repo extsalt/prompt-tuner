@@ -8,6 +8,15 @@ export async function GET(
 ) {
   try {
     const { name } = await params;
+
+    // Validate name to prevent directory traversal
+    if (!name || !/^[a-zA-Z0-9_-]+$/.test(name)) {
+      return NextResponse.json(
+        { error: 'Invalid template name' },
+        { status: 400 }
+      );
+    }
+
     const templatePath = path.join(
       process.cwd(),
       'templates',
@@ -16,8 +25,8 @@ export async function GET(
 
     const content = await fs.readFile(templatePath, 'utf-8');
 
-    // Extract tokens from the template
-    const tokenMatches = content.match(/\{\{(\w+)\}\}/g) || [];
+    // Extract tokens from the template (supporting underscores and hyphens)
+    const tokenMatches = content.match(/\{\{([a-zA-Z0-9_-]+)\}\}/g) || [];
     const tokens = [...new Set(tokenMatches)].map(token =>
       token.replace(/\{\{|\}\}/g, '')
     );
